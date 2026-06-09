@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Skyhawk Leasing</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html" aria-label="Back to website">
+        <span class="brand-mark">SL</span>
+        <span>
+          <strong>Skyhawk Leasing Admin</strong>
+          <small>Manage aircraft inventory</small>
+        </span>
+      </a>
+
+      <div class="nav-links always-show">
+        <a href="index.html">View Website</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section admin-hero">
+      <div class="section-heading">
+        <p class="eyebrow">Administrator</p>
+        <h1>Manage aircraft, specs, and photos.</h1>
+        <p>
+          This admin page works for local previews by saving aircraft data in your browser. For a live production website, this should be connected to a real CMS or database with secure login.
+        </p>
+      </div>
+    </section>
+
+    <section class="section admin-layout">
+      <form id="aircraft-form" class="admin-form">
+        <input type="hidden" id="plane-id" />
+
+        <div class="form-section-title">
+          <h2>Aircraft details</h2>
+          <p>Add a new aircraft or edit an existing one.</p>
+        </div>
+
+        <label>
+          Tail number
+          <input id="tail-number" type="text" placeholder="N36JR" required />
+        </label>
+
+        <label>
+          Status
+          <select id="status">
+            <option>Available</option>
+            <option>Coming Soon</option>
+            <option>Reserved</option>
+            <option>Leased</option>
+          </select>
+        </label>
+
+        <label>
+          Category
+          <select id="category">
+            <option>Glass Panel</option>
+            <option>Standard / IFR</option>
+            <option>Fleet Expansion</option>
+          </select>
+        </label>
+
+        <label>
+          Year
+          <input id="year" type="text" placeholder="2012" />
+        </label>
+
+        <label>
+          Model
+          <input id="model" type="text" placeholder="Cessna 172S Skyhawk" />
+        </label>
+
+        <label>
+          Panel / Avionics
+          <input id="panel" type="text" placeholder="Garmin G1000 / GFC700 / ADS-B In & Out" />
+        </label>
+
+        <label>
+          Total time
+          <input id="total-time" type="text" placeholder="5,600 TT" />
+        </label>
+
+        <label>
+          Engine time
+          <input id="engine-time" type="text" placeholder="400 SMOH" />
+        </label>
+
+        <label>
+          Lease terms
+          <input id="lease" type="text" placeholder="Monthly minimum + hourly overage" />
+        </label>
+
+        <label class="full">
+          Summary
+          <textarea id="summary" rows="5" placeholder="Short aircraft description for the website card."></textarea>
+        </label>
+
+        <label class="full">
+          Main photo path or URL
+          <input id="image-path" type="text" placeholder="assets/n36jr/IMG_0468.JPEG" />
+        </label>
+
+        <label class="full">
+          Upload photo(s)
+          <input id="photo-upload" type="file" accept="image/*" multiple />
+          <span class="helper-text">For local preview, uploaded photos are compressed and saved in your browser. For production, upload photos to your server/CMS.</span>
+        </label>
+
+        <div class="photo-preview-list full" id="photo-preview-list"></div>
+
+        <div class="admin-actions full">
+          <button class="button" type="submit">Save Aircraft</button>
+          <button class="button secondary" type="button" id="new-plane">New Aircraft</button>
+          <button class="button danger" type="button" id="delete-plane">Delete Selected</button>
+        </div>
+      </form>
+
+      <aside class="admin-sidebar">
+        <div class="form-section-title">
+          <h2>Current inventory</h2>
+          <p>Click an aircraft to edit it.</p>
+        </div>
+
+        <div id="admin-aircraft-list" class="admin-aircraft-list"></div>
+
+        <div class="admin-utility">
+          <h3>Data tools</h3>
+          <button class="button secondary full-width" type="button" id="export-json">Export JSON</button>
+          <button class="button secondary full-width" type="button" id="reset-default">Reset to Default Aircraft</button>
+          <textarea id="json-output" rows="8" placeholder="Exported aircraft JSON appears here."></textarea>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
